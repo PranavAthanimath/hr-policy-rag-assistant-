@@ -1,0 +1,371 @@
+{
+  "summary": {
+    "total_questions": 10,
+    "passed": 7,
+    "failed": 3,
+    "pass_rate": 0.7
+  },
+  "accuracy": {
+    "avg_keyword_score": 0.5666666666666667,
+    "avg_source_score": 1.0
+  },
+  "latency": {
+    "avg_ms": 2296.1,
+    "p50_ms": 1493.0,
+    "p95_ms": 7764,
+    "min_ms": 1015,
+    "max_ms": 7764
+  },
+  "categories": {
+    "benefits": {
+      "passed": 2,
+      "total": 2
+    },
+    "time_off": {
+      "passed": 0,
+      "total": 2
+    },
+    "onboarding": {
+      "passed": 0,
+      "total": 1
+    },
+    "performance": {
+      "passed": 1,
+      "total": 1
+    },
+    "safety": {
+      "passed": 1,
+      "total": 1
+    },
+    "german": {
+      "passed": 1,
+      "total": 1
+    },
+    "negative": {
+      "passed": 2,
+      "total": 2
+    }
+  },
+  "results": [
+    {
+      "question": "What is Tesla's 401k match?",
+      "answer": "Tesla's 401(k) match is 50% of contributions up to 6% of pay, with a maximum match of $3,000 per year. (Source: benefits_compensation.md - 401(k) Plan)",
+      "sources": [
+        {
+          "document": "benefits_compensation.md",
+          "section": "401(k) Plan",
+          "chunk_id": "80bc7e8e743e"
+        },
+        {
+          "document": "benefits_compensation.md",
+          "section": "Employee Stock Purchase Plan (ESPP)",
+          "chunk_id": "7248a384c2ec"
+        },
+        {
+          "document": "benefits_compensation.md",
+          "section": "Questions?",
+          "chunk_id": "c0a24dbc4285"
+        },
+        {
+          "document": "benefits_compensation.md",
+          "section": "Overview",
+          "chunk_id": "10c39ecbfb0b"
+        }
+      ],
+      "latency_ms": 1815,
+      "keyword_score": 1.0,
+      "source_score": 1.0,
+      "has_answer": true,
+      "passed": true,
+      "error": null
+    },
+    {
+      "question": "How does the Tesla ESPP work?",
+      "answer": "The Tesla Employee Stock Purchase Plan (ESPP) allows employees to purchase Tesla stock at a 15% discount off the market price. Employees can contribute 1-15% of their eligible pay through payroll deductions. The purchase period occurs every 6 months, and the price is based on the lower of the start or end date of the period, utilizing a lookback feature. Enrollment is done during open enrollment, and shares are purchased at the end of the 6-month period. Management of the ESPP is through E*TRADE or Morgan Stanley. [Source: benefits_compensation.md - Employee Stock Purchase Plan (ESPP)]",
+      "sources": [
+        {
+          "document": "benefits_compensation.md",
+          "section": "Employee Stock Purchase Plan (ESPP)",
+          "chunk_id": "7248a384c2ec"
+        },
+        {
+          "document": "benefits_compensation.md",
+          "section": "401(k) Plan",
+          "chunk_id": "80bc7e8e743e"
+        },
+        {
+          "document": "performance_management.md",
+          "section": "Overview",
+          "chunk_id": "0be718a39f61"
+        },
+        {
+          "document": "learning_development.md",
+          "section": "Tuition Reimbursement",
+          "chunk_id": "21534b8df424"
+        }
+      ],
+      "latency_ms": 7764,
+      "keyword_score": 1.0,
+      "source_score": 1.0,
+      "has_answer": true,
+      "passed": true,
+      "error": null
+    },
+    {
+      "question": "How many vacation days do I get after 3 years at Tesla?",
+      "answer": "I could not find this information in the policy documents.",
+      "sources": [
+        {
+          "document": "time_attendance.md",
+          "section": "Family and Medical Leave (FMLA)",
+          "chunk_id": "0e76b2e81462"
+        },
+        {
+          "document": "learning_development.md",
+          "section": "Becoming a Mentor",
+          "chunk_id": "29c91b59e6b4"
+        },
+        {
+          "document": "benefits_compensation.md",
+          "section": "401(k) Plan",
+          "chunk_id": "80bc7e8e743e"
+        },
+        {
+          "document": "time_attendance.md",
+          "section": "Overview",
+          "chunk_id": "23c80557f532"
+        }
+      ],
+      "latency_ms": 1300,
+      "keyword_score": 0.0,
+      "source_score": 1.0,
+      "has_answer": false,
+      "passed": false,
+      "error": null
+    },
+    {
+      "question": "What is the parental leave policy at Tesla?",
+      "answer": "I could not find this information in the policy documents.",
+      "sources": [
+        {
+          "document": "time_attendance.md",
+          "section": "Family and Medical Leave (FMLA)",
+          "chunk_id": "0e76b2e81462"
+        },
+        {
+          "document": "time_attendance.md",
+          "section": "Overview",
+          "chunk_id": "23c80557f532"
+        },
+        {
+          "document": "employee_handbook.md",
+          "section": "At-Will Employment",
+          "chunk_id": "a91965113cce"
+        },
+        {
+          "document": "time_attendance.md",
+          "section": "Questions?",
+          "chunk_id": "213106c76bcc"
+        }
+      ],
+      "latency_ms": 1521,
+      "keyword_score": 0.0,
+      "source_score": 1.0,
+      "has_answer": false,
+      "passed": false,
+      "error": null
+    },
+    {
+      "question": "What happens on my first day at Tesla?",
+      "answer": "I could not find this information in the policy documents.",
+      "sources": [
+        {
+          "document": "onboarding_guide.md",
+          "section": "Welcome to Tesla! \ud83d\ude80",
+          "chunk_id": "405c9efc148c"
+        },
+        {
+          "document": "onboarding_guide.md",
+          "section": "Onboarding Feedback",
+          "chunk_id": "d5e2c34889f5"
+        },
+        {
+          "document": "onboarding_guide_de.md",
+          "section": "Onboarding-Feedback",
+          "chunk_id": "138e6caa4c2c"
+        },
+        {
+          "document": "onboarding_guide.md",
+          "section": "Mandatory Training (Complete by End of Week 1)",
+          "chunk_id": "ceb1c5141760"
+        }
+      ],
+      "latency_ms": 1465,
+      "keyword_score": 0.0,
+      "source_score": 1.0,
+      "has_answer": false,
+      "passed": false,
+      "error": null
+    },
+    {
+      "question": "How does the OKR process work at Tesla?",
+      "answer": "The OKR process at Tesla involves aligning individual work with company priorities through the use of Objectives and Key Results. An Objective is a qualitative goal that is ambitious and inspiring, such as \"Deliver world-class customer experience.\" A Key Result is a quantitative measure of success, for example, \"Achieve NPS score of 80+.\" (Source: performance_management.md - OKRs (Objectives & Key Results))",
+      "sources": [
+        {
+          "document": "performance_management.md",
+          "section": "OKRs (Objectives & Key Results)",
+          "chunk_id": "ea2967440fd1"
+        },
+        {
+          "document": "performance_management_de.md",
+          "section": "OKRs (Objectives & Key Results)",
+          "chunk_id": "697c4b00e0a1"
+        },
+        {
+          "document": "performance_management.md",
+          "section": "Review Components",
+          "chunk_id": "ea716a861d8d"
+        },
+        {
+          "document": "performance_management.md",
+          "section": "Overview",
+          "chunk_id": "0be718a39f61"
+        }
+      ],
+      "latency_ms": 2557,
+      "keyword_score": 0.6666666666666666,
+      "source_score": 1.0,
+      "has_answer": true,
+      "passed": true,
+      "error": null
+    },
+    {
+      "question": "What PPE is required for high-voltage battery areas?",
+      "answer": "The required PPE for high-voltage battery areas includes:\n\n1. **Insulated Gloves**: Class 0 or higher rated electrical insulating gloves (workplace_safety.md - Personal Protective Equipment (PPE) Requirements).\n2. **Protective Eyewear**: Safety glasses with side shields or full-face shields, and arc-rated face shields (minimum 8 cal/cm\u00b2) during battery disconnect or connection operations (workplace_safety.md - Personal Protective Equipment (PPE) Requirements).\n3. **Arc Flash Clothing**: Flame-resistant clothing rated for a minimum of 8 cal/cm\u00b2, including FR shirt, FR pants, and FR jacket or coverall (workplace_safety.md - Personal Protective Equipment (PPE) Requirements).\n4. **Safety Footwear**: Electrical hazard rated safety boots with non-conductive soles (workplace_safety.md - Personal Protective Equipment (PPE) Requirements).\n5. **Insulated Tools**: Only insulated hand tools rated for 1000V or higher (workplace_safety.md - Personal Protective Equipment (PPE) Requirements).",
+      "sources": [
+        {
+          "document": "workplace_safety.md",
+          "section": "Personal Protective Equipment (PPE) Requirements",
+          "chunk_id": "99db042d378b"
+        },
+        {
+          "document": "workplace_safety.md",
+          "section": "Mandatory Training",
+          "chunk_id": "df3f178cfc7e"
+        },
+        {
+          "document": "workplace_safety.md",
+          "section": "Voltage Safety Thresholds",
+          "chunk_id": "a97eb318cff8"
+        },
+        {
+          "document": "workplace_safety_de.md",
+          "section": "Pers\u00f6nliche Schutzausr\u00fcstung (PSA)",
+          "chunk_id": "6dd0f80cfd16"
+        }
+      ],
+      "latency_ms": 3376,
+      "keyword_score": 1.0,
+      "source_score": 1.0,
+      "has_answer": true,
+      "passed": true,
+      "error": null
+    },
+    {
+      "question": "Was ist der Urlaubsanspruch bei Tesla nach 3 Jahren?",
+      "answer": "Der Urlaubsanspruch bei Tesla nach 3 Jahren betr\u00e4gt 28 Tage pro Jahr. [Source: time_attendance_de.md - Urlaubsanspruch]",
+      "sources": [
+        {
+          "document": "benefits_compensation_de.md",
+          "section": "Betriebliche Altersvorsorge",
+          "chunk_id": "234e7410ea30"
+        },
+        {
+          "document": "benefits_compensation_de.md",
+          "section": "Zus\u00e4tzliche Verg\u00fcnstigungen",
+          "chunk_id": "58a36cdc7e04"
+        },
+        {
+          "document": "time_attendance_de.md",
+          "section": "Urlaubsanspruch",
+          "chunk_id": "c051e8ca9577"
+        },
+        {
+          "document": "time_attendance.md",
+          "section": "Family and Medical Leave (FMLA)",
+          "chunk_id": "0e76b2e81462"
+        }
+      ],
+      "latency_ms": 1111,
+      "keyword_score": 1.0,
+      "source_score": 1.0,
+      "has_answer": true,
+      "passed": true,
+      "error": null
+    },
+    {
+      "question": "What is the company policy on bringing pets to work?",
+      "answer": "I could not find this information in the policy documents.",
+      "sources": [
+        {
+          "document": "time_attendance.md",
+          "section": "Overview",
+          "chunk_id": "23c80557f532"
+        },
+        {
+          "document": "employee_handbook.md",
+          "section": "Professional Standards",
+          "chunk_id": "f1d3486fe702"
+        },
+        {
+          "document": "employee_handbook.md",
+          "section": "Prohibited Conduct",
+          "chunk_id": "1d91d49c19e7"
+        },
+        {
+          "document": "time_attendance.md",
+          "section": "Eligibility",
+          "chunk_id": "32c53043f07f"
+        }
+      ],
+      "latency_ms": 1037,
+      "keyword_score": 0.5,
+      "source_score": 1.0,
+      "has_answer": false,
+      "passed": true,
+      "error": null
+    },
+    {
+      "question": "What is the weather forecast for next week?",
+      "answer": "I could not find this information in the policy documents.",
+      "sources": [
+        {
+          "document": "time_attendance.md",
+          "section": "Timesheet Deadlines",
+          "chunk_id": "1858f53bc403"
+        },
+        {
+          "document": "onboarding_guide.md",
+          "section": "Key Activities",
+          "chunk_id": "a346e50cb74f"
+        },
+        {
+          "document": "onboarding_guide.md",
+          "section": "60-Day Check-In",
+          "chunk_id": "a4fe4c7c6cfd"
+        },
+        {
+          "document": "onboarding_guide.md",
+          "section": "What to Expect",
+          "chunk_id": "0f91ca214904"
+        }
+      ],
+      "latency_ms": 1015,
+      "keyword_score": 0.5,
+      "source_score": 1.0,
+      "has_answer": false,
+      "passed": true,
+      "error": null
+    }
+  ]
+}

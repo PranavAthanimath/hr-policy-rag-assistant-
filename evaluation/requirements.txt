@@ -1,0 +1,2 @@
+# Evaluation Framework Requirements
+httpx>=0.25.0
