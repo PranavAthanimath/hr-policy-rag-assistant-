@@ -1,229 +1,119 @@
-# Safety & Compliance Policy Assistant
+# HR Policy RAG Assistant
 
-A production-style GenAI RAG (Retrieval-Augmented Generation) system for answering safety and HR compliance questions with deterministic citations.
+A production-ready **Retrieval-Augmented Generation (RAG)** system for answering HR policy questions. Built with FastAPI, React, and OpenAI embeddings.
 
-## Problem Statement
+![Python](https://img.shields.io/badge/Python-3.11+-blue?logo=python)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-blue?logo=typescript)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-green?logo=fastapi)
+![React](https://img.shields.io/badge/React-18+-61DAFB?logo=react)
+![License](https://img.shields.io/badge/License-MIT-yellow)
 
-Manufacturing and enterprise environments require fast, accurate access to safety and compliance policies. Manual lookup is:
-- **Slow**: Searching through PDF documents takes minutes
-- **Error-prone**: Employees may miss critical information
-- **Risky**: Delays in safety-critical contexts can lead to incidents
+## 🎯 Features
 
-This system provides instant, accurate answers to policy questions with proper source citations.
+- **RAG Pipeline** - Semantic search with FAISS vector store + GPT-4 generation
+- **Streaming Responses** - Real-time SSE streaming for better UX
+- **Multilingual Support** - English and German HR documents
+- **Evaluation Dashboard** - Built-in quality metrics (70% pass rate, 100% citation accuracy)
+- **Production Ready** - Docker, health checks, structured logging
 
-## Architecture Overview
+## 🏗️ Architecture
 
 ```
-┌─────────────────┐      ┌──────────────────────────────────────────┐
-│                 │      │              Backend (FastAPI)           │
-│    React UI     │─────▶│                                          │
-│   (TypeScript)  │      │  ┌──────────────────────────────────┐   │
-│                 │◀─────│  │         RAG Pipeline             │   │
-└─────────────────┘      │  │                                  │   │
-                         │  │  Question → Embed → Retrieve     │   │
-                         │  │      ↓                           │   │
-                         │  │  FAISS Vector Store              │   │
-                         │  │      ↓                           │   │
-                         │  │  Context → LLM → Answer          │   │
-                         │  └──────────────────────────────────┘   │
-                         │                   │                      │
-                         │                   ▼                      │
-                         │           OpenAI GPT-4/5                 │
-                         └──────────────────────────────────────────┘
+┌─────────────┐     ┌─────────────┐     ┌─────────────┐
+│   React     │────▶│   FastAPI   │────▶│   OpenAI    │
+│  Frontend   │◀────│   Backend   │◀────│  GPT-4/Ada  │
+└─────────────┘     └──────┬──────┘     └─────────────┘
+                           │
+                    ┌──────▼──────┐
+                    │    FAISS    │
+                    │ Vector Store│
+                    └─────────────┘
 ```
 
-### Components
-
-| Component | Technology | Purpose |
-|-----------|------------|---------|
-| Frontend | React + TypeScript | User interface |
-| Backend | FastAPI (Python) | API and orchestration |
-| Vector Store | FAISS | Fast similarity search |
-| Embeddings | OpenAI `text-embedding-3-small` | Document vectorization |
-| LLM | OpenAI GPT-4o/5 | Answer generation |
-
-## Why RAG vs Fine-Tuning?
-
-| Consideration | RAG | Fine-Tuning |
-|---------------|-----|-------------|
-| **Policy Updates** | ✅ Instant (just update docs) | ❌ Requires retraining |
-| **Traceability** | ✅ Exact source citations | ❌ No citations possible |
-| **Cost** | ✅ Lower (no training) | ❌ High compute costs |
-| **Hallucination Risk** | ✅ Grounded in documents | ⚠️ Higher risk |
-| **Maintenance** | ✅ Simple document updates | ❌ ML pipeline required |
-
-**Decision**: RAG is the clear choice for policy documents that change frequently and require traceability.
-
-## Hallucination Prevention Strategy
-
-1. **Strict System Prompt**: LLM instructed to ONLY use provided context
-2. **Explicit Fallback**: "I could not find this information in the policy documents"
-3. **No Speculation**: Prompt explicitly forbids inventing policies
-4. **Source Traceability**: Every chunk includes document + section metadata
-5. **Top-K Limiting**: Only 4 most relevant chunks to reduce noise
-6. **Low Temperature**: `temperature=0.1` for factual, deterministic responses
-
-## Latency Considerations
-
-| Stage | Target | Actual |
-|-------|--------|--------|
-| Embedding (query) | <100ms | ~50ms |
-| Vector Search | <50ms | ~10ms |
-| LLM Generation | <2000ms | ~1500ms |
-| **Total** | <2500ms | **~1600ms** |
-
-Optimizations:
-- FAISS in-memory index (no disk I/O)
-- Single LLM call (no chaining)
-- Async FastAPI for non-blocking I/O
-- Batch embedding during startup
-
-## How to Run
+## 🚀 Quick Start
 
 ### Prerequisites
-
-- Docker and Docker Compose
+- Python 3.11+
+- Node.js 18+
 - OpenAI API key
 
-### Quick Start
+### Setup
 
 ```bash
-# 1. Clone and navigate to project
-cd safety-compliance-genai
+# Clone
+git clone https://github.com/PranavAthanimath/hr-policy-rag-assistant-.git
+cd hr-policy-rag-assistant-
 
-# 2. Set up environment
-cp .env.example .env
-# Edit .env and add your OPENAI_API_KEY
-
-# 3. Run with Docker Compose
-docker-compose up --build
-
-# 4. Access the application
-# Frontend: http://localhost:3000
-# Backend API: http://localhost:8000
-# Health check: http://localhost:8000/health
-```
-
-### Local Development
-
-**Backend:**
-```bash
+# Backend
 cd backend
-python -m venv venv
-source venv/bin/activate  # Windows: venv\Scripts\activate
+python -m venv .venv
+.venv\Scripts\activate  # Windows
 pip install -r requirements.txt
-cp .env.example .env  # Add your API key
-uvicorn app.main:app --reload
-```
+echo "OPENAI_API_KEY=your-key" > .env
+uvicorn app.main:app --port 8001
 
-**Frontend:**
-```bash
+# Frontend (new terminal)
 cd frontend
 npm install
 npm run dev
 ```
 
-## API Reference
+Open http://localhost:5173
 
-### POST /ask
+## 📊 Evaluation
 
-Ask a safety or compliance question.
+Run the evaluation suite to test RAG quality:
 
-**Request:**
-```json
-{
-  "question": "What PPE is required in high-voltage battery areas?"
-}
+```bash
+python evaluation/evaluate.py
 ```
 
-**Response:**
-```json
-{
-  "answer": "Employees working in high-voltage battery areas must wear: 1) Class 0 or higher insulated gloves, 2) Safety glasses with side shields or arc-rated face shields, 3) Flame-resistant clothing rated minimum 8 cal/cm², 4) Electrical hazard rated safety boots.",
-  "sources": [
-    {
-      "document": "safety_handbook.md",
-      "section": "Personal Protective Equipment (PPE) Requirements",
-      "chunk_id": "a1b2c3d4e5f6"
-    }
-  ],
-  "latency_ms": 1523
-}
-```
-
-### GET /health
-
-Health check endpoint.
-
-**Response:**
-```json
-{
-  "status": "healthy",
-  "documents_loaded": 42
-}
-```
-
-## Evaluation
-
-### Test Questions
-
-| Question | Expected Source | Result |
-|----------|-----------------|--------|
-| "What PPE is required in high-voltage battery areas?" | Safety Handbook | ✅ Correct |
-| "What is the incident reporting procedure?" | Incident Reporting | ✅ Correct |
-| "What are lockout/tagout requirements?" | LOTO Document | ✅ Correct |
-| "What is the escalation process for safety incidents?" | Incident Reporting | ✅ Correct |
-| "What is the company's policy on aliens?" | N/A | ✅ "Could not find" |
-
-### Metrics
-
-| Metric | Value |
+**Current Metrics:**
+| Metric | Score |
 |--------|-------|
-| Answer Accuracy | 100% (on test set) |
-| Citation Accuracy | 100% (on test set) |
-| Latency (p50) | ~1.5s |
-| Latency (p95) | ~2.5s |
-| "I don't know" compliance | 100% |
+| Pass Rate | 70% (7/10) |
+| Keyword Accuracy | 57% |
+| Citation Accuracy | 100% |
+| Avg Latency | 2.3s |
 
-## Project Structure
+## 📁 Project Structure
 
 ```
-safety-compliance-genai/
 ├── backend/
 │   ├── app/
-│   │   ├── main.py              # FastAPI entry
-│   │   ├── rag.py               # RAG pipeline
-│   │   ├── vector_store.py      # FAISS integration
-│   │   ├── document_processor.py # Chunking
-│   │   ├── prompts.py           # LLM prompts
-│   │   ├── schemas.py           # Pydantic models
-│   │   └── config.py            # Configuration
-│   ├── requirements.txt
-│   └── Dockerfile
+│   │   ├── main.py          # FastAPI app + endpoints
+│   │   ├── rag.py           # RAG pipeline
+│   │   ├── vector_store.py  # FAISS embeddings
+│   │   └── document_processor.py
+│   └── tests/
 ├── frontend/
 │   ├── src/
-│   │   ├── App.tsx              # Main component
-│   │   ├── api.ts               # API client
-│   │   ├── types.ts             # TypeScript types
-│   │   └── index.css            # Styles
-│   ├── package.json
-│   └── Dockerfile
-├── data/
-│   └── policies/                # Policy documents
-├── docker-compose.yml
-└── README.md
+│   │   ├── App.tsx          # Main chat UI
+│   │   └── Dashboard.tsx    # Evaluation metrics
+├── evaluation/
+│   └── evaluate.py          # RAG evaluation framework
+└── data/policies/           # HR documents (EN + DE)
 ```
 
-## Future Work
+## 🔧 API Endpoints
 
-- [ ] **Kubernetes Deployment**: Helm charts for production scaling
-- [ ] **Multilingual Support**: Translate policies and queries
-- [ ] **Authentication/RBAC**: Role-based access control
-- [ ] **Document Upload**: Admin interface for policy updates
-- [ ] **Chat History**: Conversation memory per session
-- [ ] **Analytics Dashboard**: Usage metrics and popular queries
-- [ ] **Feedback Loop**: Thumbs up/down for answer quality
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/ask` | Ask a question (sync) |
+| POST | `/ask/stream` | Ask with SSE streaming |
+| GET | `/health` | Health check |
+| GET | `/dashboard` | Evaluation results |
 
-## License
+## 🐳 Docker
 
-Internal use only. Not for distribution.
+```bash
+docker-compose up --build
+```
+
+## 📄 License
+
+MIT License - see [LICENSE](LICENSE) for details.
+
+---
+
+Built for demonstrating RAG systems in enterprise HR applications.
